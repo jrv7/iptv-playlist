@@ -1,0 +1,194 @@
+# Playlist link audit
+
+Checked: 2026-10-03T19:45:01+02:00
+
+Entries: 1224
+- manifest_ok: 737
+- fixed: 58
+- unresolved: 420
+- recovered_on_retry: 9
+
+Replacement source: https://iptv-org.github.io/iptv/index.m3u (https://github.com/iptv-org/iptv). HTTP-to-HTTPS and direct-origin repairs were also tested.
+
+All original channels, IDs, names, numbering, groups and order were preserved. Stream URLs and necessary request headers were updated only after the replacement returned an HLS media playlist and a sample media segment (plus encryption key/init segment where declared). This is a network check, not a decoded video or channel-content verification. Original manifest_ok entries received a top-level HLS check only.
+
+Unresolved entries are retained: timeout, access restriction, certificate and network failures do not prove permanent unavailability. No unverified replacement was substituted. Detailed results and attempted alternatives are in plist-link-report.csv. Original file: plist.m3u.bak.
+
+The EPG URL responded with HTTP 206 to a range request and was retained. Logos were not audited.
+
+## Changes
+
+- Arte 1 (1080p) (Arte1.br@SD):
+  - Original: `http://143.14.178.40:7777/Arte_1_HD/index.m3u8`
+  - Updated: `http://45.162.64.114/ARTE1/index.m3u8`
+- Jovem Pan News (JP News) (1080p) [Not 24/7] (JovemPanNews.br@SD):
+  - Original: `https://d6yfbj4xxtrod.cloudfront.net/out/v1/7836eb391ec24452b149f3dc6df15bbd/index.m3u8`
+  - Updated: `http://170.83.49.66:8083/JOVEMPANNEWSHD/index.m3u8`
+- AMC Latin America Brazil (1080p) (AMCLatinAmerica.us@Brazil):
+  - Original: `http://45.190.156.152/AMC/index.m3u8`
+  - Updated: `http://170.83.49.66:8083/AMCHD/index.m3u8`
+- Rede Globo (1080p) (RedeGlobo.br@SD):
+  - Original: `https://cors-proxy.cooks.fyi/http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8`
+  - Updated: `https://cdn-sp2.satlabscloud.com.br/RBS_HD/index.m3u8?token=Mw3YKkujzIi9hYQJ6kAQjQvly2VdBNuGPjHOq`
+- SporTV (1280p) (SporTV.br@SD):
+  - Original: `https://stm.sinalmycn.com/21000/video.m3u8?token=EkP2qSi13ckjQRLSIDoxI5rMZsF5rZyEYzqWjxD248ScEUPYQ0`
+  - Updated: `http://195.178.110.110/sportv/index.m3u8`
+- SporTV 3 (1080p) (SporTV3.br@SD):
+  - Original: `https://stm.sinalmycn.com/21006/video.m3u8?token=EkP2qSi13ckjQRLSIDoxI5rMZsF5rZyEYzqWjxD248ScEUPYQ0`
+  - Updated: `http://170.83.49.66:8083/SPORTV3HD/index.m3u8`
+- WooHoo (1080p) (WooHoo.br@SD):
+  - Original: `http://143.14.178.40:7777/Woohoo_HD/index.m3u8`
+  - Updated: `http://45.162.64.114/WOOHOO/index.m3u8`
+- Rede TV! SP (720p) [Not 24/7] (RedeTV.br@SD):
+  - Original: `http://45.190.28.50/REDE_TV_HD/index.m3u8`
+  - Updated: `http://45.162.64.114/REDE_TV/index.m3u8`
+- Sony Channel (720p) (SonyChannel.br@SD):
+  - Original: `http://45.190.28.50/SONY_HD/index.m3u8`
+  - Updated: `http://170.83.16.50/SONY_CHANNEL/index.m3u8`
+- TVE Internacional Europe-Asia HD (1080p) (TVEInternacionalEurope.es@HD):
+  - Original: `https://siarlive.psce.pw/channel5`
+  - Updated: `https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_1080.m3u8`
+- Antena 3 Internacional (Antena3Internacional.es@SD):
+  - Original: `http://177.10.184.193:8000/play/a06a/index.m3u8`
+  - Updated: `http://38.252.238.18:8000/play/a04a/index.m3u8`
+- GB News (1080p) (GBNews.uk@SD):
+  - Original: `https://amg01076-lightningintern-gbnewsau-samsungau-et7fz.amagi.tv/playlist/amg01076-lightningintern-gbnewsau-samsungau/playlist.m3u8`
+  - Updated: `https://xemzi.short.gy/1000017`
+- MUTV (720p) (MUTV.uk@SD):
+  - Original: `https://bcovlive-a.akamaihd.net/r2d2c4ca5bf57456fb1d16255c1a535c8/eu-west-1/6058004203001/playlist.m3u8`
+  - Updated: `https://fastly.live.brightcove.com/6374054671112/eu-west-1/6058004203001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiYXplMnp5LmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiNjA1ODAwNDIwMzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU4MDA0MjAzMDAxIl0sImp0aSI6IjYzNzQwNTQ2NzExMTIifQ.3FmuTna3DAmY7xlhK5fk6LMrosrtrR5VsU2QOgYO5y4/playlist-hls.m3u8`
+- Sky News (576p) (SkyNews.ie@SD):
+  - Original: `http://41.205.77.102/SKYNEWS/index.m3u8`
+  - Updated: `https://jmp2.uk/plu-55b285cd2665de274553d66f.m3u8`
+- Charge! (1080p) (Charge.us@SD):
+  - Original: `http://40.160.24.52/CHARGE/index.m3u8`
+  - Updated: `https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8`
+- Comet (1080p) (Comet.us@SD):
+  - Original: `http://40.160.24.52/COMET/index.m3u8`
+  - Updated: `https://fast-channels.sinclairstoryline.com/COMET/index.m3u8`
+- Court TV (1080p) (CourtTV.us@SD):
+  - Original: `http://40.160.24.52/COURT_TV/index.m3u8`
+  - Updated: `https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8`
+- Crime360 (1080p) (Crime360.us@SD):
+  - Original: `https://eb3933ec.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Um9rdV9DcmltZTM2MF9ITFM/playlist.m3u8`
+  - Updated: `https://jmp2.uk/plu-657880c46e4f6a00087404d0.m3u8`
+- Fox Deportes (1280p) (FoxDeportes.us@SD):
+  - Original: `https://cors-proxy.cooks.fyi/http://23.237.104.106:8080/USA_FOX_DEPORTES/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_FOX_DEPORTES/index.m3u8`
+- Fox Soul (1080p) (FoxSoul.us@SD):
+  - Original: `https://fox-foxsoul-samsungus.amagi.tv/playlist.m3u8`
+  - Updated: `https://foxsoul-vizio.amagi.tv/playlist.m3u8`
+- Home.Made.Nation (1080p) (HomeMadeNation.us@SD):
+  - Original: `https://3238c44f.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Um9rdV9MaXZlbHlQbGFjZV9ITFM/playlist.m3u8`
+  - Updated: `https://jmp2.uk/plu-5dc1cb279c91420009db261d.m3u8`
+- Newsmax TV (1080p) (NewsmaxTV.us@SD):
+  - Original: `http://40.160.24.53/NEWSMAX/index.m3u8`
+  - Updated: `https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8`
+- SportsGrid (1080p) (SportsGrid.us@SD):
+  - Original: `https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/sportsgrid/master.m3u8?ads.vf=8ukz5gCI8vu`
+  - Updated: `https://sportsgrid-tribal.amagi.tv/playlist.m3u8`
+- World Poker Tour (1080p) (WorldPokerTour.us@US):
+  - Original: `https://d3w4n3hhseniak.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/WPT-DistroTV/150.m3u8?ads.vf=EHEabFVWNva`
+  - Updated: `https://d2e00kr7m9coe4.cloudfront.net/scheduler/scheduleMaster/406.m3u8`
+- RVTV (1080p) (RVTV.us@HD):
+  - Original: `https://rvtv-stirr.b-cdn.net/rvtv-on-stirr/playlist.m3u8`
+  - Updated: `https://rvtv-on-freecast.b-cdn.net/RVTV-on-Freecast/index.m3u8`
+- Shemaroo Bollywood (1080p) (ShemarooBollywood.us@SD):
+  - Original: `https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/shemaroo-bollywood/playlist.m3u8?ads.vf=_XgQMVzDJuK`
+  - Updated: `https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8`
+- Nickelodeon (1080p) (Nickelodeon.us@East):
+  - Original: `http://23.237.104.106:8080/USA_NICKELODEON/index.m3u8`
+  - Updated: `http://198.58.104.90:8989/nickelodeon/index.m3u8`
+- OAN (1080p) (OneAmericaNewsNetwork.us@SD):
+  - Original: `http://40.160.24.55/ONE_AMERICA_NEWS/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_OAN/index.m3u8`
+- Poker Go (1080p) (PokerGo.us@US):
+  - Original: `https://aegis-cloudfront-1.tubi.video/b474c2bb-b34d-4c53-a94b-c4ffe884563c/playlist.m3u8`
+  - Updated: `https://jmp2.uk/plu-5fc54366b04b2300072e31af.m3u8`
+- The Young Turks (TYT) (1080p) [Not 24/7] (TheYoungTurks.us@SD):
+  - Original: `https://tyt-xumo-us.amagi.tv/hls/amagi_hls_data_tytnetwor-tyt-xumo/CDN/master.m3u8`
+  - Updated: `https://tyt-samsungus.amagi.tv/playlist.m3u8`
+- Tiny House Nation (1080p) (TinyHouseNation.us@SD):
+  - Original: `https://6df6888a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Um9rdV9UaW55SG91c2VOYXRpb25fSExT/playlist.m3u8`
+  - Updated: `https://jmp2.uk/plu-6540ff4f7312a40008297b59.m3u8`
+- Unbeaten (1080p) (Unbeaten.us@SD):
+  - Original: `https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/UnbeatenSports/playlist.m3u8`
+  - Updated: `https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8`
+- ACC Network (720p) (ACCNetwork.us@SD):
+  - Original: `http://40.160.24.52/ACC_NETWORK/index.m3u8`
+  - Updated: `http://23.239.31.26:8989/accnetwork/index.m3u8`
+- AWE (720p) (AWE.us@SD):
+  - Original: `http://40.160.24.52/AWE/index.m3u8`
+  - Updated: `https://a-cdn.klowdtv.com/live1/awe_720p/playlist.m3u8`
+- BabyFirst (720p) (BabyFirst.us@US):
+  - Original: `http://206.212.244.63/639/index.m3u8`
+  - Updated: `https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8`
+- Bounce (720p) (Bounce.us@SD):
+  - Original: `http://40.160.24.58/BOUNCE_TV/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_BOUNCE/index.m3u8`
+- Bravo (720p) (Bravo.us@East):
+  - Original: `http://40.160.24.52/BRAVO/index.m3u8`
+  - Updated: `http://41.205.93.154/BRAVO/index.m3u8`
+- Cine Sony (720p) (CineSony.us@SD):
+  - Original: `http://177.234.249.178:8888/SONY-MOVIES/index.m3u8`
+  - Updated: `https://a-cdn.klowdtv.com/live1/cine_720p/playlist.m3u8`
+- Cinevault Westerns (720p) (CinevaultWesterns.us@SD):
+  - Original: `https://aegis-cloudfront-1.tubi.video/72b8dd6b-391b-401c-a3e4-03f9c29555c8/playlist.m3u8`
+  - Updated: `https://gsn-cinevault-westerns-2-us.roku.wurl.tv/playlist.m3u8`
+- ESPNU (720p) (ESPNU.us@SD):
+  - Original: `http://23.237.104.106:8080/USA_ESPNU/index.m3u8`
+  - Updated: `http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8`
+- Fox News Channel (720p) (FoxNewsChannel.us@SD):
+  - Original: `http://40.160.24.52/FOX_NEWS/index.m3u8`
+  - Updated: `http://138.121.15.230:9002/FOX-NEWS/index.m3u8`
+- Game Show Network East (720p) [Not 24/7] (GameShowNetwork.us@East):
+  - Original: `http://40.160.24.52/GSN/index.m3u8`
+  - Updated: `https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8`
+- IraneFarda TV (720p) (IraneFardaTV.uk@SD):
+  - Original: `https://hls.iranfarda.live/hls/stream.m3u8`
+  - Updated: `https://iranefardalive.com/stream/live.m3u8`
+- KMCT-DT1 (720p) (KMCTTV391.us@HD):
+  - Original: `https://cdn-unified-hls.streamspot.com/ingest1/4b4d895dd6/playlist.m3u8?origin=1`
+  - Updated: `https://wggstv16.ddns.net:9953/hls/KMCT1.m3u8`
+- Law & Crime (720p) (LawCrime.us@SD):
+  - Original: `http://206.212.244.63/102/index.m3u8`
+  - Updated: `https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8`
+- Right Now Tv (720p) (RightNowTV.us@SD):
+  - Original: `https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/right-now-tv/playlist.m3u8?ads.vf=XXIrbw6_Odq`
+  - Updated: `https://a-cdn.klowdtv.com/live2/rightnowtv_720p/playlist.m3u8`
+- 24 Hour Free Movies (720p) (24HourFreeMovies.us@SD):
+  - Original: `https://d1b5mlajbmvkjv.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/UDU-DistroTV/145.m3u8?ads.vf=7FhdsxqVxOi`
+  - Updated: `https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8`
+- True History (720p) (TrueHistory.us@SD):
+  - Original: `https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/true-history/playlist.m3u8?ads.vf=G1hGexOV3sS`
+  - Updated: `https://linear-188.frequency.stream/dist/glewedtv/188/hls/master/playlist.m3u8`
+- MTV (720p) (MTV.us@East):
+  - Original: `http://40.160.24.53/MTV/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_MTV/index.m3u8`
+- MTV2 (720p) (MTV2.us@East):
+  - Original: `http://40.160.24.53/MTV2/index.m3u8`
+  - Updated: `http://198.58.104.90:8989/mtv2/index.m3u8`
+- NBC News NOW HD (720p) (NBCNewsNOW.us@HD):
+  - Original: `http://206.212.244.63/127/index.m3u8`
+  - Updated: `https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001`
+- NOST (720p) (NOST.us@SD):
+  - Original: `https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/nost-the-nostalgia-network/nost1.m3u8?ads.vf=oIGRNR7C3qe`
+  - Updated: `https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8`
+- Oxygen (720p) (Oxygen.us@East):
+  - Original: `http://40.160.24.55/OXYGEN/index.m3u8`
+  - Updated: `http://198.58.104.90:8989/oxygen/index.m3u8`
+- SEC Network (720p) (SECNetwork.us@SD):
+  - Original: `http://40.160.24.55/SEC_NETWORK/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8`
+- SYFY (720p) (SYFY.us@East):
+  - Original: `https://gpuserver5.tier1streams.com/SYFY/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_SYFY/index.m3u8`
+- The Walk TV (720p) (TheWalkTV.us@SD):
+  - Original: `https://cdn-unified-hls.streamspot.com/ingest1/8b0796adaf/playlist.m3u8?origin=1`
+  - Updated: `https://wggstv16.ddns.net:9953/hls/walk1.m3u8`
+- We TV (720p) (WeTV.us@East):
+  - Original: `http://40.160.24.55/WE_TV/index.m3u8`
+  - Updated: `http://23.237.104.106:8080/USA_WE_TV/index.m3u8`
+- WGGS-DT1 (720p) (WGGSTV161.us@HD):
+  - Original: `https://cdn-unified-hls.streamspot.com/ingest1/c7956aac88/playlist.m3u8?origin=1`
+  - Updated: `https://wggstv16.ddns.net:9953/hls/WGGS1.m3u8`
